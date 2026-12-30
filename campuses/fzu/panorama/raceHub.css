@@ -1,0 +1,180 @@
+/* Race controls share one ink / mint / gold palette across the track, board and results. */
+.ride {--ink:#0c2838;--gold:#ffda66;--ice:#83f4d6; font-variant-numeric:tabular-nums;}
+.ride :is(button,input){font-family:inherit}
+.ride button:focus-visible{outline:3px solid #ffdb6e;outline-offset:3px}
+.ride :is(.startingDock,.standings) button{transition:background-color .16s,transform .16s}
+.ride :is(.startingDock,.standings) button:active{transform:translateY(2px)}
+.ride[data-phase=ready]:has(.startingDock):before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#11244347,transparent 17%,transparent 70%,#1023369c)}
+.startingDock{
+ position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(490px,95vw);box-sizing:border-box;
+ padding:12px 14px 15px;border-radius:25px;background:linear-gradient(145deg,#153d50fa,#071d30f7);
+ border:1px solid #ddffff66;box-shadow:0 14px 40px #071a315c,inset 0 2px 0 #ffffff0d;display:grid;gap:10px;text-align:left;backdrop-filter:blur(15px)
+}
+.routeHeading,.routeChoices,.runModes{display:flex;align-items:center;gap:8px;min-width:0}
+.routeHeading strong{font-size:21px;letter-spacing:-.7px;font-weight:1000;font-style:italic;line-height:1.12;color:#fff}
+.routeHeading strong:before{content:"";display:inline-block;margin:0 11px 0 4px;width:4px;height:15px;background:#6aeed8;box-shadow:6px 0 #ffda6a;transform:skew(-18deg)}
+.routeHeading span{color:#bfdbdf;font-size:12px}
+.ride .routeHeading .openFriends{display:flex;align-items:center;justify-content:center;gap:4px;margin:0 0 0 auto;color:#a1f7de;white-space:nowrap;font-size:12px;padding:6px 9px;background:#7fffe714;border:1px solid #8bf6e441;border-radius:10px;width:auto}
+.ride .routeChoices button{flex:1;min-width:0;position:relative;isolation:isolate;overflow:hidden;border:2px solid transparent;border-radius:13px;box-sizing:border-box;background:#234555;padding:0;display:block;height:72px;touch-action:pan-y}
+.routeChoices .runLandscape{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.routeChoices button:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#071c33f5 2%,#10253a75 39%,transparent 72%);z-index:-1}
+.ride .routeChoices button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px #f8d95840,0 3px 9px #00102290}
+.routeChoices b{white-space:nowrap;position:absolute;bottom:4px;left:8px;line-height:1.3;text-shadow:0 1px 3px #072439;font-size:14px}
+.routeChoices small{position:absolute;left:5px;top:4px;background:#102138c9;color:white;font-size:10px;line-height:17px;padding:0 5px;border-radius:6px}
+.routeChoices i{background:var(--gold);position:absolute;right:0;top:0;width:22px;height:20px;border-radius:0 0 0 12px;display:grid;place-items:center;color:var(--ink)}
+.ride .runModes button{flex:1;min-width:0;padding:8px 10px;display:flex;align-items:center;justify-content:space-around;gap:4px;line-height:1.15;box-sizing:border-box;color:#082b35;border-radius:14px;border:1px solid #ffffff66;font-weight:950;font-size:17px;text-align:left;background:linear-gradient(115deg,#99f4e7,#52dfc7);box-shadow:0 3px 0 #23958f}
+.ride .runModes .timed{background:linear-gradient(115deg,#ffe991,#ffc343);box-shadow:0 3px 0 #c5802b}
+.runModes small{display:block;font-size:11px;margin-top:2px;font-weight:600;opacity:.8}
+.ride[data-phase=ready] .rideTop button,.ride .raceMenu{background:#0c2b3dea;border:1px solid #ffffff50;box-shadow:0 4px 12px #05273920;backdrop-filter:blur(8px)}
+.ride[data-phase=ready] .rideTop .guideOpen{color:var(--ink);background:#fff6d9}
+.ride .raceMenu button svg{color:var(--ice)}
+.ride .raceMenu button:nth-child(2) svg{color:var(--gold)}
+.ride .raceMenu button{min-height:34px}
+.ride .clubLayer:has(.standings){background:#061b31a1;backdrop-filter:blur(9px)}
+.ride .clubLayer .clubSheet.leaderboardSheet{
+ width:min(460px,94vw);max-height:93dvh;box-sizing:border-box;border-radius:26px;background:#f4f7f8;
+ border:1px solid #d3ecef6e;padding:0;overflow:auto;box-shadow:0 24px 90px #06163280
+}
+.ride .leaderboardSheet .clubX{position:absolute;top:13px;right:14px;z-index:2;border:1px solid #cbeef652;background:#09263a77;color:white;width:33px;height:33px;display:grid;place-items:center;padding:0}
+.standings{color:#163044;position:relative}
+.standings .rankBanner{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 70%,#166779 0,transparent 65%),linear-gradient(130deg,#101d39,#124a58);color:#fff;padding:25px 24px 19px}
+.standings .rankBanner:before{content:"";position:absolute;inset:-40px;transform:skew(-29deg);background:repeating-linear-gradient(90deg,transparent 0 22px,#fff1 22px 24px) center/100%;mask-image:linear-gradient(80deg,transparent 15%,black);z-index:-1}
+.standings .rankBanner small{font-size:11px;color:#78f7dc;font-weight:850;letter-spacing:2px}
+.ride .standings .rankBanner h2{font-size:clamp(23px,6.4vw,30px);color:white;font-style:italic;letter-spacing:.4px;margin:3px 0 5px;font-weight:1000}
+.standings .rankBanner span{font-size:12px;color:#c7e0ed}
+.ride .standings svg.raceCup{height:auto;position:absolute;width:36%;bottom:1px;right:9%;filter:drop-shadow(0 7px 5px #001a3266)}
+.standings .rankTabs,.rankMode,.rankLegend,.rankLine,.standings .rankAccount{display:flex;align-items:center}
+.standings .rankTabs{padding:0 10px;background:#102e42}
+.ride .standings .rankTabs button{flex:1;border:none;border-radius:0;background:none;color:#bcd1dc;font-size:14px;padding:13px 1px;box-shadow:none}
+.ride .standings .rankTabs button[aria-pressed=true]{color:#ffd76d;box-shadow:inset 0 -3px #ffd76d}
+.standings .rankTable{padding:16px 17px 12px}
+.rankMode{padding:4px;background:#e2eaed;border-radius:14px}
+.ride .rankMode button{flex:1;gap:6px;display:flex;align-items:center;justify-content:center;border-radius:11px;padding:9px;font-size:14px;color:#607480;background:none}
+.ride .rankMode button[aria-pressed=true]{color:#094f53;background:#fff;box-shadow:0 3px 8px #0d465617}
+.rankLegend{justify-content:space-between;color:#556e7d;font-size:12px;font-weight:650;padding:16px 13px 8px}
+.rankBody{min-height:128px;max-height:min(34dvh,350px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+.rankLine{padding:10px;gap:10px;border-radius:13px;margin-bottom:5px;background:white;min-height:32px}
+.rankLine i{width:30px;height:30px;flex:none;display:grid;place-items:center;font-style:italic;font-weight:900;color:#708291}
+.rankLine strong{min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:14px}
+.rankLine b{font-size:15px;white-space:nowrap;margin-left:auto}
+.rankLine[data-place="1"]{background:linear-gradient(112deg,#fff0b9,#fff9e7);color:#704112;border:1px solid #f5d690}
+.rankLine:nth-child(-n+3) i{color:#744410;background:linear-gradient(130deg,#ffdc59,#fff3a0);border-radius:50%;box-shadow:0 2px 0 #d0983c}
+.rankLine:nth-child(2) i{background:#d9e7f3;color:#3c5671;box-shadow:0 2px 0 #9ab3c8}
+.rankLine:nth-child(3) i{background:#ffd0a7;box-shadow:0 2px 0 #d9947b}
+.rankLine[data-me=true]{box-shadow:inset 0 0 0 2px #16af93}
+.rankLine em{font-size:10px;color:#057960;font-style:normal}
+.noRiders{display:grid;justify-items:center;align-content:center;gap:5px;min-height:132px;color:#708492;font-size:13px}
+.noRiders strong{font-size:16px;color:#163044}
+.noRiders svg{color:#168e86}
+.standings .rankAccount{justify-content:space-between;gap:10px;color:#fff;background:linear-gradient(117deg,#0c3f4b,#102539);font-size:14px;padding:16px 21px}
+.standings .rankAccount small{display:block;color:#b1d6db;margin-top:3px;letter-spacing:0;font-size:12px;overflow-wrap:anywhere}
+.standings .rankAccount strong{color:#ffde72;font-size:19px}
+.ride .standings .rankAccount button,.ride .noRiders button{color:#113640;background:#ffdd6b;padding:9px 16px;display:flex;align-items:center;font-size:13px;gap:4px;border:none}
+.ride .ridePanel{background:linear-gradient(155deg,#163f50fa,#0b2136fa);border-radius:24px;width:min(380px,93vw);padding:22px 18px 16px;max-height:calc(100dvh - 125px);overflow:auto;touch-action:pan-y;box-sizing:border-box;white-space:normal;text-wrap:pretty;box-shadow:0 20px 60px #11233360;top:max(112px,18%)}
+.ride .ridePanel h1{color:#fff0bc;font-size:32px}
+.ride .ridePanel button{border-radius:13px;font-size:16px;margin-bottom:10px}
+.ride .ridePanel div.raceRule{margin:5px 0 12px;color:#b5d5dc;line-height:1.4}
+.ride .ridePanel .returnHub{background:#ffffff12;box-shadow:none;color:white;margin:0;font-size:14px}
+@media(max-width:385px){
+ .routeHeading span{font-size:10px}
+ .routeHeading strong{font-size:17px}
+ .ride .routeHeading .openFriends{font-size:11px;padding:6px}
+ .routeChoices b{font-size:13px}
+ .ride .runModes button{padding:7px 3px}
+}
+@media(max-width:345px){.routeHeading span{display:none}.routeHeading strong{font-size:19px}.routeChoices b{font-size:12px}}
+@media(max-height:745px){
+ .startingDock{bottom:max(7px,env(safe-area-inset-bottom));padding:8px 10px 11px;gap:6px}
+ .ride .routeChoices button{height:55px}
+ .ride .runModes button{font-size:15px;padding:5px 6px}
+ .routeHeading strong{font-size:17px}
+}
+@media(min-aspect-ratio:6/5){
+ .startingDock{left:auto;right:3%;transform:none;width:min(38vw,420px);bottom:6%}
+ .routeHeading span{display:none}
+ .ride .raceMenu{top:18px}
+ .routeChoices b{left:4px;font-size:12px}
+}
+@media(max-height:520px){
+ .ride .ridePanel{top:64px;max-height:calc(100dvh - 75px)}
+ .ride .clubLayer .clubSheet.leaderboardSheet{width:min(630px,94vw)}
+ .standings .rankBanner{padding:12px 22px}.standings .rankBanner h2{font-size:21px!important}.ride .standings svg.raceCup{width:100px;right:10%}
+ .standings .rankBanner span,.rankLegend{display:none}
+ .standings .rankTable{padding:8px 12px}.rankMode{margin-bottom:6px}
+ .rankBody,.noRiders{min-height:80px;max-height:32dvh}
+ .noRiders svg{display:none}.standings .rankAccount{padding:8px 15px}
+ .ride .raceMenu button{font-size:12px;padding:5px}
+}
+
+.ride .routeChoices button[aria-pressed] b{color:white}
+.ride .standings .rankBanner{text-align:left}
+.ride .standings .rankBanner small{white-space:nowrap}
+.ride .standings .rankTabs button{white-space:nowrap}
+.ride .standings .noRiders svg{width:34px;height:34px}
+.ride button.skipCatch{position:absolute;bottom:10%;right:6%;background:#09273dce;color:#fff}
+@media(max-width:760px) and (min-aspect-ratio:6/5){
+ .ride .startingDock{width:46vw;right:2%}
+ .ride .routeChoices b{font-size:11px}
+ .ride .raceMenu{top:66px;left:25%}
+ .ride .routeHeading strong{font-size:15px}
+ .ride .runModes button{font-size:14px;padding:6px 1px}
+}
+
+.ride .ridePanel .racePB{color:var(--gold);font-size:13px;display:flex;align-items:center;justify-content:center;gap:7px}
+.ride .ridePanel .runSummary{display:flex;justify-content:space-evenly;align-items:center;border-radius:16px;margin:15px 0 12px;padding:12px 0;background:#081c2a88;color:#b5d3de}
+.runSummary span{flex:1;padding-inline:5px}
+.runSummary span+span{border-left:1px solid #ffffff28}
+.runSummary b{display:block;color:#fff;font-size:clamp(14px,4vw,17px);letter-spacing:.3px;margin-top:3px}
+.ride .ridePanel .raceLesson{margin:0 0 10px;color:#9cdbd2;line-height:1.7}
+.raceLesson strong{display:block;font-size:15px;color:white}
+.ride[data-phase=over] .ridePanel h1,.ride[data-phase=finish] .ridePanel h1{font-size:35px;letter-spacing:1px;line-height:1.15}
+.ride[data-phase=over] .ridePanel,.ride[data-phase=finish] .ridePanel{background:radial-gradient(ellipse at 35% 0,#1d5a65 0,transparent 66%),linear-gradient(150deg,#143546,#0b2034)}
+.ride[data-phase=play] .rideStage,.ride[data-phase=play] .driveMeter strong,.ride .perfectTag{background:#0c293fe8}
+@media(max-height:600px){
+ .ride .ridePanel .runSummary{padding:6px 0;margin:6px 0}
+ .ride[data-phase=over] .ridePanel,.ride[data-phase=finish] .ridePanel{padding:10px}
+ .ride .ridePanel .raceLesson{line-height:1.35;margin-bottom:6px}
+ .ride .ridePanel .raceRule{margin-bottom:7px}
+ .ride .ridePanel .returnHub{padding:6px}
+}
+
+/* Route medals and contextual feedback stay outside the sight line. */
+.ride .startingDock{gap:7px}
+.startingDock .missionCard,.ride .missionLive,.ride .ridePanel .stampLabel{display:flex;align-items:center;gap:5px;color:#cee5ec;white-space:nowrap}
+.startingDock .missionCard{font-size:12px;justify-content:start}
+.startingDock .missionCard small{margin-left:auto;color:#bcd8e1;font-weight:800}
+.startingDock .missionCard b,.ride .ridePanel .stampLabel{color:var(--gold)}
+.ride .ridePanel .stampLabel{justify-content:center;margin-top:4px}
+.ride .missionLive{background:#0b293feb;border-radius:19px;position:absolute;right:4%;bottom:max(18px,env(safe-area-inset-bottom));font-size:12px;padding:4px 10px 4px 7px;pointer-events:none}
+.ride .missionLive[data-earned=true],.missionCard[data-earned=true] span{color:var(--gold)}
+.ride:has(.driveMeter span,.giantStatus) .missionLive{bottom:max(76px,calc(env(safe-area-inset-bottom) + 54px))}
+.ride .missionLive svg{width:18px}
+.ride .raceGuide::backdrop,.ride .roomLobby,.ride .clubLayer:not(.styling){background:#071d36aa;backdrop-filter:blur(9px)}
+.ride .friendRoom,.ride .clubLayer:not(.styling) .clubSheet:not(.leaderboardSheet),.ride .raceGuide{
+ border:1px solid #b0e3ee75;border-radius:24px;color:#e1f2f4;
+ background:radial-gradient(ellipse at 92% 0,#206575,transparent 45%),linear-gradient(145deg,#143648,#0a2036);
+ box-shadow:0 18px 70px #00162575;scrollbar-width:thin
+}
+.ride .friendRoom h2,.ride .clubLayer:not(.styling) .clubSheet:not(.leaderboardSheet) h2,.ride .raceGuide h2{
+ font-style:italic;color:white;font-size:26px;font-weight:950;letter-spacing:.5px;line-height:1.3;margin:6px 0 12px;overflow-wrap:anywhere
+}
+.ride .friendRoom>small,.ride .clubLayer:not(.styling) .clubSheet>small,.ride .raceGuide small,.ride .raceGuide h3{color:#83efda;font-weight:800}
+.ride .friendRoom p,.ride .clubLayer:not(.styling) .clubSheet:not(.leaderboardSheet) p,.ride .raceGuide p{color:#c8dae4;line-height:1.65;font-size:14px}
+.ride .friendRoom .friendCode{background:linear-gradient(110deg,#ffebad,#ffcf63);color:var(--ink);font-weight:750}
+.ride .friendCode strong{font-weight:900;letter-spacing:.15em}
+.ride .friendRoom .friendRow{border-color:#a2ddd826;background:#09243963;margin-bottom:5px;padding:9px 12px;border-radius:11px}
+.ride .friendRow b,.ride .clubLayer:not(.styling) .clubSheet:not(.leaderboardSheet) button{color:#86f3db}
+.ride .friendRoom button,.ride .clubLayer:not(.styling) .clubSheet:not(.leaderboardSheet) .clubGo,.ride .raceGuide button:last-child{background:linear-gradient(115deg,#98f5dd,#55ddc7);color:#082b35;box-shadow:0 3px 0 #177477}
+.ride .friendRoom button:disabled{background:#30495a;color:#a6bbc7;box-shadow:none}
+.ride .friendRoom .shareRoom,.ride .friendRoom .leaveRoom,.ride .friendRoom .joinHint,.ride .raceGuide .guideBonus{color:#cff6ec;background:#d5fcff11;border:1px solid #b8f6eb3d;box-shadow:none}
+.ride .friendRoom [role=alert],.ride .clubLayer:not(.styling) .clubSheet:not(.leaderboardSheet) p[role=status]{color:#ffcc79}
+.ride .raceGuide section span{background:#0a203d70;color:#ffdd83}
+.ride .raceGuide button:first-child{color:white;background:#07233977}
+.ride .friendRoom input,.ride .clubLayer:not(.styling) .clubSheet input{background:#f6fcff;color:#173049;font-size:16px;border:1px solid #a7dee8}
+@media(max-height:745px){.ride .startingDock{gap:4px}.startingDock .missionCard{font-size:11px}.missionCard svg{width:16px;height:19px}}
+@media(max-width:365px){.startingDock .missionCard{font-size:10px}.missionCard svg{width:15px}.ride .missionLive{font-size:11px}}
+@media (min-aspect-ratio:6/5){.startingDock .missionCard{font-size:11px}}
+@media(max-width:700px) and (min-aspect-ratio:6/5){.startingDock .missionCard small{display:none}.startingDock .missionCard{font-size:10px}}
+@media(max-height:580px){.ride .friendRoom{padding:13px 19px}.ride .friendRoom p{margin:7px 0}.ride .friendRoom h2{margin:4px 0}.ride .friendRoom button{min-height:35px;padding-block:5px}}
+
+.ride button.audioPause{width:auto;padding:7px 18px;margin:0 auto 10px;border:1px solid #89dece77;border-radius:24px;background:#113644;color:#acf0dc;font-size:13px}

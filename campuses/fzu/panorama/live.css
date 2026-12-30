@@ -1,0 +1,57 @@
+.liveBox{position:fixed;top:132px;left:12px;z-index:38;pointer-events:auto;color:white;font:14px/1.5 system-ui}
+.liveBox .livePanel,.liveBox button,.campusBubble{background:#103b3bf2;color:white;border:0;border-radius:18px;padding:9px 14px;box-shadow:0 5px 20px #00323222}
+.liveBox .livePanel{width:min(310px,90vw);margin-top:6px;max-height:56dvh;overflow:auto;touch-action:pan-y}
+.liveBox .livePanel button{background:#ffffff15;font-size:13px;padding:7px 10px}
+.liveBox .channels,.liveBox form{display:flex;gap:6px}
+.liveBox button[aria-pressed=true],.liveBox form button{background:#ffda78;color:#18342f}
+.liveBox input{min-width:0;flex:1;border:0;border-radius:15px;padding:9px;font-size:16px}
+.liveFeed{max-height:22dvh;min-height:48px;overflow:auto;overflow-wrap:anywhere;touch-action:pan-y}
+.liveFeed b{color:#ffdb82}.liveFeed p{margin:6px 0}
+.campusBubble{pointer-events:none;position:fixed;z-index:12;transform:translate(-50%,-100%);font-size:13px;max-width:185px;overflow-wrap:anywhere;padding:5px 11px}
+@media(max-height:550px){.liveBox{top:62px}}
+.liveBox p{color:white;font:14px/1.5 system-ui}.liveBox .livePanel{position:relative;z-index:50}.liveBox .livePanel form button{background:#ffda78;color:#18342f}
+
+.liveBox .livePanel{background:#123a3cfb}.liveBox:has(.livePanel)~.roamMap{visibility:hidden}.liveBox .livePanel p{margin:6px 0}.liveBox .livePanel p b{color:#ffdf81}
+
+.campusBubble{box-sizing:border-box;width:max-content;max-width:min(208px,64vw);line-height:18px;max-height:64px;overflow:hidden;isolation:isolate}
+.campusBubble:not([hidden]){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+#myBubble{background:#00665bf5}
+
+.nearPrompts{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.livePanel .nearPrompts button{font-size:13px;padding:8px 9px;min-height:38px}
+.liveBox form button:disabled{opacity:.55}
+
+.liveBox .livePanel input{background:#f5faf6;color:#113b38;user-select:text;touch-action:auto;caret-color:#17614b}
+.liveBox .livePanel input::placeholder{color:#55716a}
+.liveBox:has(.livePanel)~:is(.tourToggle,.tourStatus){visibility:hidden}
+
+.liveBox .liveAudience{margin:8px 0 4px;padding:5px 9px;background:#ffffff12;border-radius:9px;font:12px/1.5 system-ui;color:#d7f7ee;overflow-wrap:anywhere}
+
+.liveBox[data-compact]{top:calc(var(--chatTop) + 6px)}
+.liveBox[data-compact] .livePanel{max-height:calc(var(--chatHeight) - 62px);box-sizing:border-box}
+.liveBox[data-compact] .liveFeed{max-height:18vh}
+.liveBox .livePanel form{position:sticky;bottom:0;background:#123a3c;padding:4px 0;box-shadow:0 5px 0 4px #123a3c}
+.liveBox:has(.livePanel)~.mountBike{visibility:hidden}
+
+#peerGuide{position:absolute;left:max(14px,env(safe-area-inset-left));top:106px;z-index:13;pointer-events:none;font-size:12px;color:white;background:#103b3acc;border-radius:18px;padding:6px 12px;max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.onlineNotice{position:absolute;top:16%;left:50%;transform:translateX(-50%);background:#103b3acc;color:white;border-radius:20px;padding:7px 12px;font-size:12px;z-index:13;pointer-events:none}
+
+.liveBox .partyBar,.partySizes,.partyJoin{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.partyBar b{color:#ffdc91;flex:1}
+.liveBox .partyBar button,.liveBox .partySizes button{flex:1;background:#b9efdc;color:#103c39;font-weight:bold}
+.partyMenu{display:grid;gap:7px}
+.partyMenu strong{letter-spacing:3px;font:700 21px monospace;color:#ffdc91;user-select:text;text-align:center}
+.partyMenu .shareRoom{display:flex;align-items:center;justify-content:center;gap:6px}
+.liveBox .partyJoin button,.liveBox .partyMenu .shareRoom{background:#ffda78;color:#18342f}
+.liveBox .partyJoin button:disabled{opacity:.55}
+.partyMenu [role=alert]{color:#ffce97}
+.liveBox:has(.partyMenu) .livePanel{max-height:calc(var(--chatHeight,100dvh) - 120px)}
+body.sideways .liveBox:has(.partyMenu) .livePanel{max-height:calc(100dvw - 120px)}
+
+.keyboardTip{display:none}
+body.sideways .livePanel .keyboardTip{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.45;color:#cbf9eb;margin-bottom:6px}
+.keyboardTip button{flex-shrink:0}
+.liveBox .livePanel input{font-size:16px}
+.livePanel .nearPrompts{flex-wrap:nowrap;overflow-x:auto;touch-action:pan-x}
+.livePanel .nearPrompts button{flex:none}

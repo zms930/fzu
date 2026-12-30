@@ -1,0 +1,27 @@
+main .tools button.shareCampus{color:#ffdf98;border-left:1px solid #ffffff38}
+.shareSheet{margin:auto;position:fixed;inset:0;padding:30px 20px 12px;width:min(92vw,360px);max-height:92dvh;overflow:auto;touch-action:pan-y;border:none;border-radius:25px;text-align:center;color:#103a38;background:linear-gradient(160deg,#cbefe2,#fffbee 55%,#fff);box-shadow:0 24px 86px #062e3855}
+.shareSheet::backdrop{background:#041e2fab;backdrop-filter:blur(6px)}
+.shareSheet .shareExit{position:absolute;top:12px;right:12px;border-radius:50%;background:#ffffff9c;display:grid;place-items:center;width:34px;height:34px;color:#204542}
+.shareSheet small{color:#36766d;font:bold 10px system-ui;letter-spacing:1.3px}
+.shareSheet h2{margin:9px 0 3px;font-size:26px}
+.shareSheet p{margin:0;color:#456b65;font-size:14px}
+.shareSheet canvas{position:static;display:block;margin:15px auto;width:min(210px,60vw)!important;height:auto!important;border-radius:16px;box-shadow:0 5px 22px #234b461c;cursor:auto;touch-action:pan-y}
+.shareSheet input{box-sizing:border-box;border-radius:10px;width:100%;text-align:center;user-select:text;touch-action:auto;background:#102a3310;padding:11px 5px;font-size:16px;color:#194b44}
+.shareActions{display:flex;gap:8px;margin:12px 0 6px}
+.shareActions button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:13px;background:#04695b;color:white;font:bold 14px system-ui;min-height:44px}
+.shareActions button+button{background:#f7d889;color:#203f3b}
+.shareSheet [role=status]{font-size:12px;min-height:18px;color:#366762}
+@media(max-width:360px){main header .tools button{width:29px}}
+
+.shareSheet .shareActions button:first-child:is(:focus,:hover,:active){background:#07564f;color:white}
+.shareSheet .shareExit:is(:hover,:focus){background:white;color:#123b31}
+.shareSheet .shareActions button+button:is(:focus,:hover,:active){background:#f7d889;color:#203f3b}
+
+@media(min-width:560px) and (max-height:520px){
+ .shareSheet[open]{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;column-gap:18px;width:min(94vw,610px);padding:22px 22px 15px}
+ .shareSheet canvas{grid-column:1;grid-row:1/7;width:185px!important;margin:0}
+ .shareSheet :is(small,h2,p,input,.shareActions,[role=status]){grid-column:2}
+ .shareSheet h2{font-size:20px}
+ .shareSheet p{margin-bottom:7px;font-size:13px}
+ .shareSheet .shareExit{right:6px;top:6px}
+}

@@ -1,0 +1,245 @@
+main .feedbackBox {
+  position: absolute;
+  z-index: 11;
+  bottom: 28px;
+  left: calc(50% + 70px);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  border-radius: 20px;
+  background: #123834eb;
+  color: #fff;
+  padding: 11px 16px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.feedbackSheet {
+  width: min(94vw, 410px);
+  max-height: 88dvh;
+  padding: 24px;
+  color: #163d39;
+  background: #f9fcf8;
+  border: 0;
+  border-radius: 22px;
+  margin: auto;
+  box-shadow: 0 18px 64px #112e3044;
+}
+.feedbackSheet::backdrop {
+  background: #132e385c;
+  backdrop-filter: blur(3px);
+}
+.feedbackSheet > button {
+  float: right;
+}
+.feedbackSheet h2 {
+  margin: 8px 0 14px;
+}
+.feedbackSheet :is(textarea, select) {
+  display: block;
+  width: 100%;
+  border: 1px solid #b9d0c9;
+  padding: 11px;
+  margin: 8px 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+  background: #fff;
+  color: #123834;
+}
+.feedbackSheet textarea {
+  min-height: 134px;
+  resize: vertical;
+}
+.feedbackSheet label,
+.feedbackSheet p,
+.feedbackSheet div {
+  display: block;
+  font-size: 13px;
+  margin: 10px 0;
+  color: #34615a;
+}
+.feedbackSheet form button {
+  display: block;
+  background: #116754;
+  color: #fff;
+  border-radius: 18px;
+  padding: 12px 18px;
+  width: 100%;
+}
+@media (max-width: 750px) {
+  main .feedbackBox {
+    left: 12px;
+    bottom: max(22px, env(safe-area-inset-bottom));
+    padding: 10px 12px;
+  }
+}
+
+.feedbackSheet {
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  box-sizing: border-box;
+  width: min(94vw, 440px);
+  max-height: 92dvh;
+  padding: clamp(16px, 5vw, 25px);
+  background: linear-gradient(155deg, #e5f5ed, #fafcf8 190px);
+  text-align: left;
+}
+.feedbackSheet [hidden] {
+  display: none !important;
+}
+.feedbackSheet button {
+  cursor: pointer;
+  font: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+}
+.feedbackSheet button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.feedbackSheet > button {
+  color: #2a5951;
+  background: #fff9;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+}
+.feedbackSheet small {
+  color: #387369;
+  letter-spacing: 0.12em;
+  font-size: 11px;
+}
+.feedbackSheet h2 {
+  font-size: 25px;
+  letter-spacing: 0.05em;
+}
+.feedbackSheet .wishModes {
+  display: flex;
+  gap: 3px;
+  background: #dfede7;
+  padding: 4px;
+  border-radius: 15px;
+  margin: 0 0 15px;
+}
+.feedbackSheet .wishModes button {
+  flex: 1;
+  gap: 4px;
+  color: #42665f;
+  background: transparent;
+  min-height: 37px;
+  border-radius: 11px;
+  font-weight: 600;
+  padding: 0;
+}
+.feedbackSheet .wishModes [aria-pressed="true"] {
+  color: white;
+  background: #126957;
+  box-shadow: 0 3px 9px #22554425;
+}
+.feedbackSheet p {
+  line-height: 1.55;
+  font-size: 12px;
+  color: #55746d;
+}
+.feedbackSheet .wishLead {
+  color: #1a534a;
+  font-size: 14px;
+}
+.feedbackSheet input[type="search"] {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background: white;
+  color: #163d39;
+  border: 1px solid #b9d0c9;
+  border-radius: 12px;
+  padding: 11px;
+  margin-top: 6px;
+  font-size: 16px;
+}
+.feedbackSheet :is(textarea, select) {
+  box-sizing: border-box;
+}
+.feedbackSheet .wishPlaces {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-height: 34dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.feedbackSheet form .wishPlaces button,
+.feedbackSheet form .wishSelected {
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 5px;
+  color: #17594e;
+  background: white;
+  border: 1px solid #dcebe5;
+  padding: 9px;
+  border-radius: 12px;
+  min-height: 42px;
+  font-size: 13px;
+  justify-content: flex-start;
+}
+.feedbackSheet .wishPlaces svg {
+  flex: none;
+  color: #448d77;
+}
+.feedbackSheet form .wishSelected {
+  background: #e4f3ec;
+  justify-content: center;
+  font-weight: bold;
+}
+.feedbackSheet form .wishSelected ~ label textarea {
+  min-height: 74px;
+  height: 10dvh;
+}
+.feedbackSheet label.wishFiles {
+  position: relative;
+  text-align: center;
+  background: #eef7f2;
+  border: 1px dashed #7aac9b;
+  border-radius: 14px;
+  padding: 11px 4px;
+  line-height: 1.7;
+  font-size: 12px;
+}
+.feedbackSheet .wishFiles input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.feedbackSheet .wishFiles:focus-within {
+  outline: 2px solid teal;
+}
+.feedbackSheet .wishFiles svg {
+  vertical-align: middle;
+}
+.feedbackSheet .photoList button {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  padding: 0;
+}
+.feedbackSheet [role="alert"] {
+  color: #a03c25;
+  font-weight: 600;
+}
+.feedbackSheet [role="status"] {
+  overflow-wrap: anywhere;
+}
+.feedbackSheet form > button:last-of-type {
+  font-size: 15px;
+  font-weight: 600;
+}
+.feedbackSheet [role="status"]:empty {
+  display: none;
+}

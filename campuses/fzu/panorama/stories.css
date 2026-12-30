@@ -1,0 +1,228 @@
+header .brand i,
+.night header .brand i {
+  background: transparent url("./mark.svg") center / contain no-repeat;
+  mask: none;
+  filter: none;
+  display: block;
+}
+header .brand {
+  position: relative;
+  isolation: isolate;
+}
+header .brand:before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 9px #193b4240;
+  z-index: -1;
+}
+@media (max-width: 850px) {
+  header .brand:before {
+    width: 44px;
+    height: 44px;
+  }
+  header .brand i {
+    width: 40px;
+    height: 40px;
+    mask-size: 154px 43px;
+    mask-position: -13px -1px;
+  }
+}
+@media (max-width: 480px) {
+  header .brand small {
+    display: none;
+  }
+  header .brand strong {
+    font-size: 12px;
+    letter-spacing: 0;
+    max-width: 82px;
+  }
+  header .brand i {
+    width: 30px;
+    height: 30px;
+    mask-size: 115px 32px;
+    mask-position: -10px -1px;
+  }
+  header .brand:before {
+    width: 34px;
+    height: 34px;
+  }
+}
+.placeActions {
+  flex-wrap: wrap;
+}
+.placeActions button.storyEntry,
+.storySheet .primaryStory {
+  background: #07675e;
+  color: white;
+}
+.placeActions .enterRoom {
+  flex-basis: 100%;
+}
+.storySheet,
+.storyAir {
+  font:
+    15px/1.65 "Microsoft YaHei",
+    sans-serif;
+  color: #173f41;
+}
+.storySheet {
+  margin: auto;
+  background: #fffefa;
+  border: 0;
+  border-radius: 24px;
+  width: min(456px, 94vw);
+  max-height: 85dvh;
+  overflow: auto;
+  padding: 24px;
+  box-shadow: 0 20px 100px #13292566;
+}
+.storySheet::backdrop {
+  background: #092c30a1;
+  backdrop-filter: blur(6px);
+}
+.storyHead,
+.storyRow,
+.memory div,
+.storyAir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.storySheet button,
+.storyAir button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 8px;
+  background: #e8f2ef;
+  color: #135952;
+}
+.storySheet button:focus-visible,
+.storyAir button:focus-visible,
+.storyEntry:focus-visible {
+  outline: 3px solid #dfaa51;
+}
+.storySheet button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.storyHead,
+.memory div {
+  font-size: 13px;
+  color: #20766b;
+}
+.storySheet h2 {
+  margin: 10px 0 18px;
+  font-size: 25px;
+  color: #163c40;
+}
+.storyRow {
+  margin: 12px 0;
+}
+.storyRow button {
+  flex: 1;
+  font-size: 14px;
+  min-height: 43px;
+}
+.storySheet small {
+  font-size: 12px;
+  color: #5a7471;
+  display: block;
+}
+.memory {
+  margin-top: 15px;
+  border-top: 1px solid #dbe3dc;
+  padding-top: 15px;
+}
+.memory p {
+  margin: 7px 0;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.storySheet textarea,
+.storySheet input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #a9c6be;
+  border-radius: 10px;
+  padding: 10px;
+  font: inherit;
+  background: white;
+  color: #183a39;
+  margin: 6px 0 14px;
+  outline-color: teal;
+}
+.storyAir {
+  position: fixed;
+  top: 25%;
+  left: 4%;
+  max-width: min(52vw, 610px);
+  background: #0a3438ed;
+  padding: 6px 9px;
+  border-radius: 20px;
+  box-shadow: 0 5px 24px #122d3640;
+  z-index: 50;
+}
+.storyAir button {
+  color: white;
+  background: transparent;
+  flex: none;
+  padding: 6px;
+}
+.storyAir .storyLine {
+  flex: 1;
+  display: block;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  text-align: left;
+  line-height: 1.5;
+  animation: arrive 0.7s ease-out;
+}
+.storyLine span {
+  display: block;
+  font-size: 11px;
+  color: #f4d499;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+@media (max-width: 850px) {
+  .storyAir {
+    top: 21%;
+    max-width: 92vw;
+    gap: 1px;
+    font-size: 13px;
+  }
+  .storySheet {
+    padding: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .storyAir .storyLine {
+    animation: none;
+  }
+}
+
+.storySheet .memoryPrompt{padding:12px;background:#eef5e7;color:#214c42;line-height:1.6;border-radius:14px;font-size:14px;margin:10px 0}.storySheet .memoryPrompt button{color:#137362;font-size:12px;padding:4px 8px}
+
+.storySheet .storyPrivacy{padding:9px 0;line-height:1.6;color:#406f69}.storySheet .publicName{font-weight:700;color:#116356}.airMsg b em{font-size:11px;font-weight:400;font-style:normal;color:#fffbd9}.storySheet [role=status]{font-size:13px;color:#126457}.storySheet .memory div span{overflow-wrap:anywhere}
+
+.storySheet .memory .shareDraft{font-size:12px;padding:6px 10px;margin-left:auto;border-radius:16px}
