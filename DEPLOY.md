@@ -22,8 +22,9 @@ VITE_GAME_ORIGIN=https://api.example.org npm run pages
 
 Blender 4.5 的 core_architecture.py 和 jinjiang.py 生成教学区主体和晋江楼。以 campuses/fzu/models 为工作目录分别使用 blender -b -P ../panorama/脚本名 执行。将 core.glb 以 gzip 压缩为 ../panorama/public/core.bin，晋江楼脚本自行输出对应文件。运行前备份本地美术修改。
 
-公开版以原创山水标识、程序化石刻和合成提示音替代未分发资源。需要接入自有全景时，在 Visits.tsx 的 views 表按地点添加视角。请先核实授权及隐私。发布地图数据需保留 OpenStreetMap 署名和适用的 ODbL 条款。
+公开版以原创山水标识、程序化石刻和合成提示音替代未分发资源。Pages 演示版从 API 主机读取 fzu-seal.png、gate-stone.jpg、gym-interior-360.jpg 和 view-*.webp。自部署请将已授权的资源放在服务器 dist 目录并调整 Visits.tsx 的视角表。请先核实授权及隐私。发布地图数据需保留 OpenStreetMap 署名和适用的 ODbL 条款。
 
 ## 贡献前
 
 请检查 git diff --cached 和素材授权。只提交源码和必要的公开资源。发现安全问题请使用维护者提供的私密渠道，避免公开真实用户资料或可复用凭据。
+

@@ -1,3 +1,4 @@
+import {media} from "./media"
 import * as T from "three";
 import type { Building } from "./scene";
 const V = T.Vector3;
@@ -140,6 +141,16 @@ function stoneSign(p: Parts, invalidate: () => void) {
   pen.font="bold 180px serif"; pen.fillStyle="#efd288"; pen.textAlign="center";
   pen.fillText("福州大学",512,290);
   const map = new T.CanvasTexture(plate);
+  if (media) {
+    const stone = new Image();
+    stone.crossOrigin = "anonymous";
+    stone.onload = () => {
+      pen.drawImage(stone,0,0,plate.width,plate.height);
+      map.needsUpdate = true;
+      invalidate();
+    };
+    stone.src = media+"/gate-stone.jpg";
+  }
   map.colorSpace = T.SRGBColorSpace;
   map.anisotropy = 4;
   const front = new T.Mesh(

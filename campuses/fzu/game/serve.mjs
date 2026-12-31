@@ -31,6 +31,11 @@ https({...connectionOptions,key:credential('key'),cert:credential('cert'),minVer
   delete q.headers['x-real-ip'];game.emit('request',q,r);return
  }
  let path=q.url.split('?')[0];if(path==='/')path='/index.html'
+ if(path==='/fzu-seal.png' && ['GET','HEAD'].includes(q.method)){
+  r.setHeader('Access-Control-Allow-Origin',pages)
+  return send('/opt/qishan/current/dist/fzu-seal.png',q,r)
+ }
  if(!['GET','HEAD'].includes(q.method)||!/^\/(?:index\.html|(?:core|jinjiang)\.bin|(?:terrain|buildings)\.json|view-(?:0545|0546|0547|0941|0942)\.webp|gate-stone\.jpg|gym-interior-360\.jpg|logo\.png|assets\/index-[a-zA-Z0-9_-]+\.(?:css|js))$/.test(path)){r.writeHead(404);r.end();return}
+ if(/\.(jpg|webp)$/.test(path))r.setHeader('Access-Control-Allow-Origin',pages)
  send('/opt/qishan/current/dist'+path,q,r)
 }).listen(443,'0.0.0.0')

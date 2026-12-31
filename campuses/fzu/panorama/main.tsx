@@ -1,3 +1,5 @@
+import {badge} from "./media"
+
 import {roomType} from "./Interior"
 import {DoorOpen} from "lucide-react"
 import {ShareCampus} from "./ShareCampus"
@@ -180,7 +182,7 @@ function App({ bs, d }: { bs: Building[]; d: any }) {
       <div id="labels" />
       <header>
         <button className="brand" onClick={() => go("全景")}>
-          <i aria-hidden="true"/>
+          <i style={badge ? {backgroundImage:`url("${badge}")`} : undefined} aria-hidden="true"/>
           <strong>
             福州大学<br/>旗山校区
             <small>{__SCHOOL__.subtitle}</small>
@@ -592,3 +594,4 @@ else
       })} d={d} />,
     ),
   );
+

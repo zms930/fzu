@@ -68,4 +68,5 @@ npm run build
 
 ## 许可与鸣谢
 
-原创程序按 [GNU AGPL v3.0](LICENSE) 发布。地图数据另见 [OpenStreetMap 贡献者与 ODbL](https://www.openstreetmap.org/copyright)，参考 [福州大学校园地图](https://map.fzu.edu.cn/)。画面为项目实机截图。学校名称仅供地点识别。校徽、实景照片、音乐和用户投稿未随源码分发。第三方依赖适用各自的许可。
+原创程序按 [GNU AGPL v3.0](LICENSE) 发布。地图数据另见 [OpenStreetMap 贡献者与 ODbL](https://www.openstreetmap.org/copyright)，参考 [福州大学校园地图](https://map.fzu.edu.cn/)。画面为项目实机截图。学校名称仅供地点识别。校徽、实景照片、音乐和用户投稿未随源码分发。官方演示页面从游戏服务器加载校徽、校名石和六个公开全景视点。第三方依赖适用各自的许可。
+

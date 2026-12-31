@@ -1,4 +1,6 @@
-import seal from "./mark.svg?inline"
+import fallbackMark from "./mark.svg?inline"
+import {badge} from "./media"
+const seal=badge||fallbackMark
 import * as T from 'three'
 import type {Building} from './scene'
 

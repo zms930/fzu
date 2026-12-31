@@ -5,7 +5,12 @@ import {DoorOpen, Move, ArrowLeft, Smartphone, LoaderCircle} from "lucide-react"
 import {Feedback} from "./Feedback";
 import * as T from "three";
 import "./visits.css";
-const views:Record<string,string[][]>={}
+import {media} from "./media"
+const views:Record<string,string[][]>=media ? {
+  w981986715:[["室内篮球场",media+"/gym-interior-360.jpg"]],
+  w938330355:[["楼前广场",media+"/view-0546.webp"],["红色入口",media+"/view-0545.webp"],["街对面",media+"/view-0547.webp"]],
+  wangshu:[["林荫步道",media+"/view-0941.webp"],["草坪",media+"/view-0942.webp"]]
+} : {}
 function Panorama({ src,gyro,disable }: { src: string;gyro:boolean;disable:()=>void }) {
   const control=useRef<(dx:number,dy:number)=>void>(()=>{})
   useEffect(()=>{
