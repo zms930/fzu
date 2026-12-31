@@ -5,12 +5,7 @@ import {DoorOpen, Move, ArrowLeft, Smartphone, LoaderCircle} from "lucide-react"
 import {Feedback} from "./Feedback";
 import * as T from "three";
 import "./visits.css";
-import {media} from "./media"
-const views:Record<string,string[][]>=media ? {
-  w981986715:[["室内篮球场",media+"/gym-interior-360.jpg"]],
-  w938330355:[["楼前广场",media+"/view-0546.webp"],["红色入口",media+"/view-0545.webp"],["街对面",media+"/view-0547.webp"]],
-  wangshu:[["林荫步道",media+"/view-0941.webp"],["草坪",media+"/view-0942.webp"]]
-} : {}
+import {photoViews,photoTitle} from "./photoViews"
 function Panorama({ src,gyro,disable }: { src: string;gyro:boolean;disable:()=>void }) {
   const control=useRef<(dx:number,dy:number)=>void>(()=>{})
   useEffect(()=>{
@@ -44,7 +39,7 @@ function Panorama({ src,gyro,disable }: { src: string;gyro:boolean;disable:()=>v
     const mat = new T.MeshBasicMaterial({color:0x123438});
     world.add(new T.Mesh(sphere, mat));
     let yaw = src.includes("view-")?Math.PI:0,
-      pitch = src.includes("054")?.22:-0.12,
+      pitch = src.includes("0546") ? .53 : src.includes("054") ? .22 : -.12,
       closed = false;
     function draw() {
       camera.lookAt(
@@ -151,8 +146,8 @@ function Panorama({ src,gyro,disable }: { src: string;gyro:boolean;disable:()=>v
     </>
   );
 }
-export function Visits({ id, name }: { id: string; name: string }) {
-  const list=views[id==="wangshu-swing"?"wangshu":id]
+export function Visits({ id, name, onExit }: { id: string; name: string; onExit?:()=>void }) {
+  const list=photoViews(id)
   const [index,view]=useState(0),[gyro,enable]=useState(false),[hint,warn]=useState("")
   const inside=list?.[index]
   function disable(){enable(false);warn("未收到方向数据，可拖动环顾")}
@@ -166,24 +161,24 @@ export function Visits({ id, name }: { id: string; name: string }) {
       if(dialog.current?.open)enable(true)
     }catch{disable()}
   }
-  const [open,show]=useState(false)
+  const [open,show]=useState(!!onExit)
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(()=>{if(open)dialog.current?.showModal();else dialog.current?.close()},[open])
-  function close(){show(false);enable(false);warn("");view(0)}
+  function close(){show(false);enable(false);warn("");view(0);onExit?.()}
   return (
     <>
-      <section className="placeActions">
+      {!onExit&&<section className="placeActions">
         <Stories key={id} id={id} name={name}/>
         {inside && (
           <button className="enterRoom" onClick={() => show(true)}>
             <DoorOpen size={17} />
-            {id==="w981986715"?"进入室内全景":"进入实景全景"}
+            {id==="w981986715"?"进入室内全景":id==="w938330355"?"看楼外全景":"看湖畔全景"}
           </button>
         )}
         <Feedback initial={id}/>
-      </section>
+      </section>}
       {createPortal(
-        <dialog ref={dialog} aria-label={inside?.[0]} className="placeDialog roomView"
+        <dialog ref={dialog} aria-label={photoTitle(id)} className="placeDialog roomView"
           onCancel={(e) => {
             e.preventDefault();
             close();
@@ -205,7 +200,7 @@ export function Visits({ id, name }: { id: string; name: string }) {
                   返回校园
                 </button>
                 <strong>{inside[0]}</strong>
-                <span>360° 实景</span>
+                <span>360° 实拍</span>
               </section>
             </>
           ) : null}

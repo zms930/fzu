@@ -1,3 +1,4 @@
+import {photoViews} from "./photoViews"
 import {interior,roomType} from "./Interior"
 import {expression} from "./Companions"
 import {roofProbe} from "./Roof"
@@ -479,10 +480,32 @@ export function walking(
     action=(e as CustomEvent).detail;until=performance.now()+2100
     notify()
   }
+  // Match the four shorelines instead of a single circle around the lake label.
+  const banks = ((d.wangshu ?? []) as Ring[]).map(ring=>{
+    const xs=ring.map(p=>p[0]),zs=ring.map(p=>p[1])
+    return {ring,left:Math.min(...xs)-18,right:Math.max(...xs)+18,
+      top:Math.min(...zs)-18,bottom:Math.max(...zs)+18}
+  })
+  function nearbyPhoto(){
+    if(!root.visible||room||air||roof||riding||mount||jumpTime||beforeStudio)return ""
+    if(doorway)return photoViews(doorway.id)?doorway.id:""
+    if(!photoViews("wangshu"))return ""
+    const {x,z}=root.position
+    if(Math.hypot(x-438,z-1595)<=26)return "wangshu"
+    for(const {ring,left,right,top,bottom} of banks){
+      if(x<left||x>right||z<top||z>bottom)continue
+      for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+        const [a,b]=ring[j],dx=ring[i][0]-a,dz=ring[i][1]-b
+        const t=T.MathUtils.clamp(((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz||1),0,1)
+        if((x-a-t*dx)**2+(z-b-t*dz)**2<=18**2)return "wangshu"
+      }
+    }
+    return ""
+  }
   function notify(){
     const loc=room?outside:root.position
     if(!room)doorway=root.visible&&!riding&&!mount&&!air&&!roof&&!sit&&!jumpTime&&!wet(loc.x,loc.z)?closestRoom(loc.x,loc.z):undefined
-    window.dispatchEvent(new CustomEvent("fzu-presence",{detail:root.visible?{x:loc.x,z:loc.z,door:doorway?.n.includes("晋江楼")?"晋江楼":doorway?.n.split("（")[0],indoor:room?.type,localX:room?root.position.x:undefined,localZ:room?root.position.z:undefined,yaw:fox.rotation.y,roof,lean:air?fox.rotation.x:0,air:air?root.position.y:0,flightSpeed:thrust?105-87*(1-thrust/5)**3:0,desired,jetColor,blocked,hoverHold,ascending:air&&!descending&&progress<1,descending,ride:riding,items:lookItems,swim:!room&&!air&&!roof&&!jumpTime&&wet(root.position.x,root.position.z),sit,action,tint:"#"+coat.color.getHexString()}:null}))
+    window.dispatchEvent(new CustomEvent("fzu-presence",{detail:root.visible?{x:loc.x,z:loc.z,photo:nearbyPhoto(),door:doorway?.n.includes("晋江楼")?"晋江楼":doorway?.n.split("（")[0],indoor:room?.type,localX:room?root.position.x:undefined,localZ:room?root.position.z:undefined,yaw:fox.rotation.y,roof,lean:air?fox.rotation.x:0,air:air?root.position.y:0,flightSpeed:thrust?105-87*(1-thrust/5)**3:0,desired,jetColor,blocked,hoverHold,ascending:air&&!descending&&progress<1,descending,ride:riding,items:lookItems,swim:!room&&!air&&!roof&&!jumpTime&&wet(root.position.x,root.position.z),sit,action,tint:"#"+coat.color.getHexString()}:null}))
   }
   let room:ReturnType<typeof interior>|null=null, doorway:Building|undefined
   const outside=new T.Vector3(),outView=new T.Vector3()
@@ -498,6 +521,12 @@ export function walking(
   }
   function enterRoom(){
     if(room){leaveRoom();return}
+    const photo=nearbyPhoto()
+    if(photo){
+      release()
+      window.dispatchEvent(new CustomEvent("campus-photo",{detail:photo}))
+      return
+    }
     if(!root.visible||air||roof||jumpTime||riding||mount||sit||beforeStudio||wet(root.position.x,root.position.z))return
     doorway=closestRoom(root.position.x,root.position.z)
     if(!doorway)return
@@ -568,7 +597,7 @@ export function walking(
   };
   const down = (e: KeyboardEvent) => {
     if(e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement||document.querySelector("dialog[open]"))return;
-    if(e.code==="KeyF"&&!e.repeat&&(doorway||room)){e.preventDefault();enterRoom();return}
+    if(e.code==="KeyF"&&!e.repeat&&(doorway||room||nearbyPhoto())){e.preventDefault();enterRoom();return}
     if(e.code==="Space"&&!e.repeat){e.preventDefault();jump();return}
     if (
       e.ctrlKey ||

@@ -8,6 +8,7 @@ import {HomeAccount} from "./Club";
 import {Feedback} from "./Feedback";
 import {Roam} from "./Roam";
 import { places } from "./places";
+import {photoViews} from "./photoViews"
 import { Visits } from "./Visits";
 import { axisPlaces } from "./square";
 import { youth } from "./dining";
@@ -129,7 +130,7 @@ function App({ bs, d }: { bs: Building[]; d: any }) {
     api.current = setup(document.querySelector("canvas")!, bs, d, choose);
   }, []);
   const b = bs[sel],
-    norm = (s: string) => s.replace(/[#号\-楼\s]/g, "").toLowerCase(),
+    norm = (s: string) => s.replace("靖江楼","晋江楼").replace(/[#号\-楼\s]/g, "").toLowerCase(),
     list = bs
       .map((v, i) => ({ ...v, i }))
       .filter(
@@ -514,7 +515,7 @@ function App({ bs, d }: { bs: Building[]; d: any }) {
               ))}
             </section>
           )}
-          {!clock&&roomType(b)&&<button className="atlasDoor" onClick={()=>window.dispatchEvent(new Event("atlas-visit"))}>
+          {!clock&&!photoViews(b.id)&&roomType(b)&&<button className="atlasDoor" onClick={()=>window.dispatchEvent(new Event("atlas-visit"))}>
             <DoorOpen size={22} strokeWidth={1.75}/>
             <span>走进{roomType(b)}<small>3D 室内示意 · 待实景核实</small></span>
             <ChevronRight size={17}/>

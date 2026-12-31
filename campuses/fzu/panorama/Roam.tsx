@@ -1,3 +1,5 @@
+import {Visits} from "./Visits"
+import {photoTitle} from "./photoViews"
 import {Studio} from "./Studio"
 import {savedRoom,roomInvite,clearInvite} from "./RoomLink"
 import {jets} from "./Jetpack"
@@ -71,12 +73,20 @@ export function Roam({
     selectJet(color)
     window.dispatchEvent(new CustomEvent("jet-color",{detail:{color,preview}}))
   }
+  const [photo,nearPhoto]=useState("")
+  const [viewer,viewPhoto]=useState("")
+  useEffect(()=>{
+    if(!active){viewPhoto("");return}
+    const open=(e:Event)=>viewPhoto((e as CustomEvent<string>).detail)
+    window.addEventListener("campus-photo",open)
+    return ()=>window.removeEventListener("campus-photo",open)
+  },[active])
   const [door,showDoor]=useState(""),[inside,setInside]=useState("")
   const [riding,setRiding]=useState(false)
   useEffect(()=>{
     const sync=(e:Event)=>{
       const v=(e as CustomEvent).detail
-      showDoor(v?.door||"");setInside(v?.indoor||"")
+      nearPhoto(v?.photo||"");showDoor(v?.door||"");setInside(v?.indoor||"")
       holdEdge(!!v?.hoverHold);onRoof(!!v?.roof);rise(!!v?.ascending);altitude(Math.ceil(v?.air||0));warn(!!v?.blocked);land(!!v?.descending)
       setSwimming(!!v?.swim);setRiding(!!v?.ride);near(!!v&&Math.hypot(v.x-438,v.z-1595)<=22);seat(!!v?.sit)
     }
@@ -379,9 +389,11 @@ export function Roam({
       {active && (
         <>
           <Live on={!!account} landscape={expand}/>{!inside&&<RoamMap/>}
-          {door&&!clean&&!changing&&<button className="doorAction" onClick={()=>window.dispatchEvent(new Event("roam-interior"))}>
+          {viewer&&<Visits key={viewer} id={viewer} name={photoTitle(viewer)} onExit={()=>viewPhoto("")}/>}
+          {(door||photo)&&!clean&&!changing&&<button className="doorAction" onClick={()=>window.dispatchEvent(new Event("roam-interior"))}>
+            {photo?<><span>{photoTitle(photo)}　›</span><small>360° 实拍 · 拖动环顾</small></>:<>
             <span>{inside?"↩ 返回校园":"走进 "+door+"  ›"}</span>
-            <small>{inside?(door===inside?door:door+" · "+inside)+" · ":""}室内示意 · 待实景核实</small>
+            <small>{inside?(door===inside?door:door+" · "+inside)+" · ":""}室内示意 · 待实景核实</small></>}
           </button>}
           {!swimming&&!roof&&!height&&nearBench&&!riding&&<button className="benchAction" aria-pressed={seated} onClick={()=>{notice(false);window.dispatchEvent(new Event("bench"))}}>{seated?"离开秋千":full?"座位已满 · 重试":"坐上秋千"}</button>}
           <button hidden={!!inside||seated||swimming||!!height||roof} className="mountBike" aria-live="polite" onClick={()=>window.dispatchEvent(new Event("fzu-toggle-ride"))}>
